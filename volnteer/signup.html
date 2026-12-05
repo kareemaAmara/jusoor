@@ -66,15 +66,17 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Email Address</label>
-              <input
-                type="email"
-                class="form-control"
-                placeholder="your.email@example.com"
-                pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
-                title="Please enter a valid email address."
-                required
-              />
+             <label class="form-label">Email Address</label>
+             <input
+              type="email"
+              id="signupEmail"
+              name="email"
+              class="form-control"
+              placeholder="your.email@example.com"
+             pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+              title="Please enter a valid email address."
+              required
+             />
             </div>
 
             <div class="form-row">
@@ -159,8 +161,10 @@
                 <label class="form-label">Organization Type</label>
                 <input
                   type="text"
+                  id="orgName"
+                  name="org_name"
                   class="form-control"
-                  placeholder="e.g., NGO, Charity"
+                  placeholder="Organization Name"
                   required
                 />
               </div>
@@ -174,6 +178,8 @@
               <label class="form-label">Website (optional)</label>
               <input
                 type="url"
+                id="orgWebsite"
+                name="website"
                 class="form-control"
                 placeholder="https://example.org"
               />
@@ -182,6 +188,8 @@
             <div class="form-group">
               <label class="form-label">Organization Description</label>
               <textarea
+                id="orgDescription"
+                name="description"
                 class="form-control"
                 rows="4"
                 placeholder="Tell us about your organization..."
