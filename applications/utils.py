@@ -161,3 +161,84 @@ def generate_certificate_pdf(volunteer_name, opportunity_title, org_name,
     c.save()
     buffer.seek(0)
     return buffer
+
+
+def generate_hours_report_pdf(volunteer_name, total_hours,
+                              total_activities, organizations_count,
+                              category_totals, participations):
+    buffer = io.BytesIO()
+    page_width, page_height = A4
+    c = canvas.Canvas(buffer, pagesize=A4)
+
+    TEAL = HexColor('#1E3A5F')
+    GREEN = HexColor('#4CB944')
+    GREY = HexColor('#808080')
+
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1.5)
+    c.rect(30, 30, page_width - 60, page_height - 60)
+
+    c.setFillColor(TEAL)
+    c.setFont(FONT_BOLD, 24)
+    c.drawCentredString(page_width / 2, page_height - 70, 'JUSOOR')
+
+    c.setFont(FONT_BOLD, 20)
+    c.drawCentredString(page_width / 2, page_height - 110, 'Volunteer Hours Report')
+
+    c.setFont(FONT_REGULAR, 12)
+    c.setFillColor(GREY)
+    c.drawString(50, page_height - 155, f'Volunteer: {volunteer_name}')
+
+    c.setFillColor(TEAL)
+    c.setFont(FONT_BOLD, 13)
+    c.drawString(50, page_height - 195, f'Total Hours: {total_hours}')
+    c.drawString(50, page_height - 220, f'Total Activities: {total_activities}')
+    c.drawString(50, page_height - 245, f'Organizations: {organizations_count}')
+
+    y = page_height - 290
+
+    c.setFillColor(GREEN)
+    c.setFont(FONT_BOLD, 14)
+    c.drawString(50, y, 'Hours by Category')
+
+    y -= 25
+    c.setFillColor(TEAL)
+    c.setFont(FONT_REGULAR, 11)
+
+    if category_totals:
+        for category, hours in category_totals.items():
+            c.drawString(60, y, f'{category}: {hours} hours')
+            y -= 20
+    else:
+        c.drawString(60, y, 'No volunteer hours recorded.')
+        y -= 20
+
+    y -= 15
+    c.setFillColor(GREEN)
+    c.setFont(FONT_BOLD, 14)
+    c.drawString(50, y, 'Activity Log')
+
+    y -= 25
+    c.setFillColor(TEAL)
+    c.setFont(FONT_BOLD, 10)
+    c.drawString(50, y, 'Opportunity')
+    c.drawString(280, y, 'Date')
+    c.drawString(390, y, 'Hours')
+
+    y -= 15
+    c.setFont(FONT_REGULAR, 9)
+
+    for participation in participations:
+        if y < 60:
+            c.showPage()
+            y = page_height - 60
+            c.setFont(FONT_REGULAR, 9)
+
+        c.drawString(50, y, str(participation.opportunity.title)[:35])
+        c.drawString(280, y, str(participation.completion_date or ''))
+        c.drawString(390, y, str(participation.hours_completed))
+        y -= 18
+
+    c.save()
+    buffer.seek(0)
+    return buffer

@@ -34,3 +34,73 @@ class Participation(models.Model):
 
     def _str_(self):
         return f"{self.volunteer.username} - {self.hours_completed}h"
+
+class Attendance(models.Model):
+    STATUS_CHOICES = (
+        ('present', 'Present'),
+        ('absent', 'Absent'),
+    )
+
+    volunteer = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='attendance_records'
+    )
+
+    opportunity = models.ForeignKey(
+        Opportunity,
+        on_delete=models.CASCADE,
+        related_name='attendance_records'
+    )
+
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.CASCADE,
+        related_name='attendance_records'
+    )
+
+    date = models.DateField()
+
+    status = models.CharField(
+        max_length=10,
+        choices=STATUS_CHOICES
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('volunteer', 'opportunity', 'date')
+
+    def __str__(self):
+        return f"{self.volunteer.username} - {self.status} - {self.date}"
+
+class VolunteerRating(models.Model):
+    volunteer = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='received_ratings'
+    )
+
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.CASCADE,
+        related_name='volunteer_ratings'
+    )
+
+    opportunity = models.ForeignKey(
+        Opportunity,
+        on_delete=models.CASCADE,
+        related_name='volunteer_ratings'
+    )
+
+    rating = models.PositiveSmallIntegerField()
+
+    comment = models.TextField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('volunteer', 'organization', 'opportunity')
+
+    def __str__(self):
+        return f"{self.volunteer.username} - {self.rating}/5"

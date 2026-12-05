@@ -29,6 +29,8 @@ class Opportunity(models.Model):
     deadline = models.DateField(blank=True, null=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='open')
     image = models.ImageField(upload_to='opportunities/', blank=True, null=True)
+    required_skills = models.JSONField(default=list, blank=True)
+    target_group = models.CharField(max_length=50, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def _str_(self):

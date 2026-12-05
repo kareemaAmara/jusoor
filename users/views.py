@@ -2,13 +2,22 @@ from rest_framework import status, generics, permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
+import random
+from datetime import timedelta
+
+from django.utils import timezone
+from django.core import signing
+from django.core.mail import send_mail
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+
 from .serializers import (
     UserRegisterSerializer,
     UserLoginSerializer,
     UserProfileSerializer,
     OrganizationSerializer,
 )
-from .models import User, Organization
+from .models import User, Organization, PasswordResetCode
 
 
 def get_tokens_for_user(user):
@@ -162,3 +171,164 @@ class AdminVerifyOrganizationView(APIView):
             'message': f'Organization {"verified" if org.verified else "unverified"} successfully',
             'verified': org.verified,
         })
+
+class PasswordResetRequestView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        email = request.data.get('email', '').strip().lower()
+
+        if not email:
+            return Response(
+                {'error': 'Email is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        user = User.objects.filter(email__iexact=email, is_active=True).first()
+
+        if not user:
+            return Response(
+                {'error': 'This email is not registered. Please check your email address.'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        PasswordResetCode.objects.filter(
+            user=user,
+            is_used=False
+        ).update(is_used=True)
+
+        code = str(random.randint(100000, 999999))
+        expires_at = timezone.now() + timedelta(minutes=10)
+
+        PasswordResetCode.objects.create(
+            user=user,
+            code=code,
+            expires_at=expires_at
+        )
+
+        try:
+            send_mail(
+                subject='Jusoor - Password Reset Code',
+                message=f'Your password reset code is: {code}\nThis code expires in 10 minutes.',
+                from_email=None,
+                recipient_list=[user.email],
+                fail_silently=False,
+            )
+        except Exception:
+            PasswordResetCode.objects.filter(
+                user=user,
+                code=code,
+                is_used=False
+            ).update(is_used=True)
+
+            return Response(
+                {'error': 'Unable to send verification email. Please try again.'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+        return Response({
+            'message': 'Verification code sent successfully.'
+        }, status=status.HTTP_200_OK)
+
+class PasswordResetVerifyView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        email = request.data.get('email', '').strip().lower()
+        code = request.data.get('code', '').strip()
+
+        if not email or not code:
+            return Response(
+                {'error': 'Email and verification code are required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        reset_code = PasswordResetCode.objects.filter(
+            user__email__iexact=email,
+            code=code,
+            is_used=False,
+            expires_at__gt=timezone.now(),
+            user__is_active=True
+        ).order_by('-created_at').first()
+
+        if not reset_code:
+            return Response(
+                {'error': 'Invalid or expired verification code'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        reset_code.is_used = True
+        reset_code.save(update_fields=['is_used'])
+
+        reset_token = signing.dumps(
+            {'code_id': reset_code.id},
+            salt='jusoor-password-reset'
+        )
+
+        return Response({
+            'message': 'Code verified successfully',
+            'reset_token': reset_token
+        }, status=status.HTTP_200_OK)
+
+class PasswordResetConfirmView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        reset_token = request.data.get('reset_token', '')
+        new_password = request.data.get('new_password', '')
+
+        if not reset_token or not new_password:
+            return Response(
+                {'error': 'Reset token and new password are required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            token_data = signing.loads(
+                reset_token,
+                salt='jusoor-password-reset',
+                max_age=600
+            )
+
+            reset_code = PasswordResetCode.objects.get(
+                id=token_data['code_id'],
+                is_used=True,
+                user__is_active=True
+            )
+
+        except (
+            signing.BadSignature,
+            signing.SignatureExpired,
+            PasswordResetCode.DoesNotExist,
+            KeyError,
+            TypeError
+        ):
+            return Response(
+                {'error': 'Invalid or expired reset session'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        user = reset_code.user
+
+        try:
+            validate_password(new_password, user=user)
+        except ValidationError as error:
+            return Response(
+                {'error': error.messages},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        user.set_password(new_password)
+        user.save(update_fields=['password'])
+
+        reset_code.delete()
+
+        PasswordResetCode.objects.filter(
+            user=user,
+            is_used=False
+        ).update(is_used=True)
+
+        return Response(
+            {'message': 'Password reset successfully'},
+            status=status.HTTP_200_OK
+        )

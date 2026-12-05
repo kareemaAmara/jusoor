@@ -12,16 +12,26 @@ from .serializers import (
 from users.models import Organization
 
 
+
 class IsOrganizationOwner(permissions.BasePermission):
     """Only the organization that created the opportunity can edit/delete it."""
+
     def has_object_permission(self, request, view, obj):
         if request.method in permissions.SAFE_METHODS:
             return True
+
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.role != 'organization':
+            return False
+
         try:
             org = Organization.objects.get(user=request.user)
             return obj.organization_id == org.id
         except Organization.DoesNotExist:
             return False
+
 
 
 # ========== CATEGORIES ==========

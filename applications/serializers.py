@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Application, Participation
+from .models import Application, Participation, Attendance, VolunteerRating
 from users.models import User
 from opportunities.models import Opportunity
 
@@ -11,11 +11,27 @@ class VolunteerMiniSerializer(serializers.ModelSerializer):
         fields = ['id', 'username', 'email', 'phone', 'profile_image', 'skills']
 
 
+
 class OpportunityMiniSerializer(serializers.ModelSerializer):
     """Lightweight opportunity info to embed inside Application."""
+    category = serializers.CharField(source='category.name', read_only=True)
+    organization = serializers.CharField(
+        source='organization.org_name',
+        read_only=True
+    )
+
     class Meta:
         model = Opportunity
-        fields = ['id', 'title', 'location', 'start_date', 'hours']
+        fields = [
+            'id',
+            'title',
+            'location',
+            'start_date',
+            'hours',
+            'category',
+            'organization'
+        ]
+
 
 
 class ApplicationCreateSerializer(serializers.ModelSerializer):
@@ -98,3 +114,57 @@ class ParticipationCreateSerializer(serializers.ModelSerializer):
         except Organization.DoesNotExist:
             pass
         return Participation.objects.create(**validated_data)
+
+class AttendanceSerializer(serializers.ModelSerializer):
+    volunteer_name = serializers.CharField(
+        source='volunteer.username',
+        read_only=True
+    )
+
+    opportunity_title = serializers.CharField(
+        source='opportunity.title',
+        read_only=True
+    )
+
+    class Meta:
+        model = Attendance
+        fields = [
+            'id',
+            'volunteer',
+            'volunteer_name',
+            'opportunity',
+            'opportunity_title',
+            'organization',
+            'date',
+            'status'
+        ]
+        read_only_fields = ['organization']
+
+class VolunteerRatingSerializer(serializers.ModelSerializer):
+    volunteer_name = serializers.CharField(
+        source='volunteer.username',
+        read_only=True
+    )
+
+    opportunity_title = serializers.CharField(
+        source='opportunity.title',
+        read_only=True
+    )
+
+    class Meta:
+        model = VolunteerRating
+        fields = [
+            'id',
+            'volunteer',
+            'volunteer_name',
+            'organization',
+            'opportunity',
+            'opportunity_title',
+            'rating',
+            'comment',
+            'created_at'
+        ]
+        read_only_fields = [
+            'organization',
+            'created_at'
+        ]

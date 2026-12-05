@@ -6,24 +6,38 @@ from .models import User, Organization
 class UserRegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, min_length=6)
     org_name = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    description = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    website = serializers.URLField(required=False, allow_blank=True, write_only=True)
 
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'password', 'phone', 'role', 'skills', 'org_name']
+        fields = [
+            'id', 'username', 'email', 'password',
+            'phone', 'role', 'skills',
+            'interests',
+            'org_name', 'description', 'website'
+        ]
 
     def create(self, validated_data):
-        org_name = validated_data.pop('org_name', None)
+        org_name = validated_data.pop('org_name', '')
+        description = validated_data.pop('description', '')
+        website = validated_data.pop('website', '')
+
         password = validated_data.pop('password')
+
         user = User(**validated_data)
         user.set_password(password)
         user.save()
 
-        # If organization, create Organization record
-        if user.role == 'organization' and org_name:
-            Organization.objects.create(user=user, org_name=org_name)
+        if user.role == 'organization':
+            Organization.objects.create(
+                user=user,
+                org_name=org_name,
+                description=description,
+                website=website
+            )
 
         return user
-
 
 class UserLoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
@@ -48,17 +62,43 @@ class UserLoginSerializer(serializers.Serializer):
         return data
 
 
+
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'phone', 'role', 'skills', 'profile_image', 'created_at']
+        fields = [
+            'id',
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+            'role',
+            'skills',
+            'interests',
+            'city',
+            'bio',
+            'profile_image',
+            'cv',
+            'created_at'
+        ]
         read_only_fields = ['id', 'role', 'created_at']
 
 
 class OrganizationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Organization
-        fields = ['id', 'org_name', 'description', 'website', 'address', 'verified']
+        fields = [
+    'id',
+    'org_name',
+    'organization_type',
+    'description',
+    'website',
+    'facebook',
+    'instagram',
+    'address',
+    'verified'
+]
         read_only_fields = ['id', 'verified']
 
         # ========== ADMIN SERIALIZERS ==========
@@ -67,8 +107,7 @@ class AdminUserListSerializer(serializers.ModelSerializer):
     """Full user info for admin panel."""
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'phone', 'role', 'is_active', 'created_at']
-
+        fields = ['id', 'org_name', 'organization_type', 'description', 'website', 'address', 'verified', 'user_info']
 
 class AdminOrganizationSerializer(serializers.ModelSerializer):
     """Full organization info for admin panel."""
@@ -76,7 +115,18 @@ class AdminOrganizationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Organization
-        fields = ['id', 'org_name', 'description', 'website', 'address', 'verified', 'user_info']
+        fields = [
+    'id',
+    'org_name',
+    'organization_type',
+    'description',
+    'website',
+    'facebook',
+    'instagram',
+    'address',
+    'verified',
+    'user_info'
+]
 
 
 class AdminUserUpdateSerializer(serializers.ModelSerializer):
