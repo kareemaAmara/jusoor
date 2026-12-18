@@ -107,7 +107,7 @@ class AdminUserListSerializer(serializers.ModelSerializer):
     """Full user info for admin panel."""
     class Meta:
         model = User
-        fields = ['id', 'org_name', 'organization_type', 'description', 'website', 'address', 'verified', 'user_info']
+        fields = ['id', 'username', 'email', 'phone', 'role', 'is_active', 'created_at']
 
 class AdminOrganizationSerializer(serializers.ModelSerializer):
     """Full organization info for admin panel."""
