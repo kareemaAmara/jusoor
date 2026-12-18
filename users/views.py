@@ -18,6 +18,8 @@ from .serializers import (
     OrganizationSerializer,
 )
 from .models import User, Organization, PasswordResetCode
+from rest_framework import filters
+from django_filters.rest_framework import DjangoFilterBackend
 
 
 def get_tokens_for_user(user):
@@ -102,6 +104,13 @@ class AdminUserListView(generics.ListAPIView):
     queryset = User.objects.all().order_by('-created_at')
     serializer_class = AdminUserListSerializer
     permission_classes = [IsAdminUser]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_fields = {
+        'role': ['exact'],
+        'is_active': ['exact'],
+        'created_at': ['gte', 'lte'],
+    }
+    search_fields = ['username', 'email']
 
 
 class AdminUserDetailView(generics.RetrieveAPIView):
