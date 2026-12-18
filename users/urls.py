@@ -14,6 +14,7 @@ from .views import (
     AdminDeleteUserView,
     AdminOrganizationListView,
     AdminVerifyOrganizationView,
+    AdminDashboardStatsView,
 )
 
 urlpatterns = [
@@ -39,4 +40,5 @@ urlpatterns = [
     # Admin — Organizations
     path('admin/organizations/', AdminOrganizationListView.as_view(), name='admin-orgs-list'),
     path('admin/organizations/<int:pk>/verify/', AdminVerifyOrganizationView.as_view(), name='admin-org-verify'),
+    path('admin/stats/', AdminDashboardStatsView.as_view(), name='admin-stats'),
 ]
