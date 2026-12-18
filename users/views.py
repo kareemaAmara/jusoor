@@ -18,6 +18,8 @@ from .serializers import (
     OrganizationSerializer,
 )
 from .models import User, Organization, PasswordResetCode
+from rest_framework import filters
+from django_filters.rest_framework import DjangoFilterBackend
 
 
 def get_tokens_for_user(user):
@@ -102,6 +104,13 @@ class AdminUserListView(generics.ListAPIView):
     queryset = User.objects.all().order_by('-created_at')
     serializer_class = AdminUserListSerializer
     permission_classes = [IsAdminUser]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_fields = {
+        'role': ['exact'],
+        'is_active': ['exact'],
+        'created_at': ['gte', 'lte'],
+    }
+    search_fields = ['username', 'email']
 
 
 class AdminUserDetailView(generics.RetrieveAPIView):
@@ -153,6 +162,9 @@ class AdminOrganizationListView(generics.ListAPIView):
     queryset = Organization.objects.all().order_by('-id')
     serializer_class = AdminOrganizationSerializer
     permission_classes = [IsAdminUser]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_fields = ['verified']
+    search_fields = ['org_name']
 
 
 class AdminVerifyOrganizationView(APIView):
@@ -332,3 +344,25 @@ class PasswordResetConfirmView(APIView):
             {'message': 'Password reset successfully'},
             status=status.HTTP_200_OK
         )
+
+class AdminDashboardStatsView(APIView):
+    """GET /api/users/admin/stats/ — Dashboard counters (admin only)."""
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        from django.db.models import Sum
+        from opportunities.models import Opportunity
+        from applications.models import Application, Participation
+
+        total_hours = (
+            Participation.objects.filter(verified=True)
+            .aggregate(total=Sum('hours_completed'))['total'] or 0
+        )
+        return Response({
+            'total_volunteers': User.objects.filter(role='volunteer').count(),
+            'total_organizations': Organization.objects.count(),
+            'pending_verification': Organization.objects.filter(verified=False).count(),
+            'open_opportunities': Opportunity.objects.filter(status='open').count(),
+            'total_applications': Application.objects.count(),
+            'total_verified_hours': total_hours,
+        })
