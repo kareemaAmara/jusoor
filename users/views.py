@@ -162,6 +162,9 @@ class AdminOrganizationListView(generics.ListAPIView):
     queryset = Organization.objects.all().order_by('-id')
     serializer_class = AdminOrganizationSerializer
     permission_classes = [IsAdminUser]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_fields = ['verified']
+    search_fields = ['org_name']
 
 
 class AdminVerifyOrganizationView(APIView):
