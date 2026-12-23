@@ -35,6 +35,7 @@ class Organization(models.Model):
     instagram = models.URLField(blank=True, null=True)
     address = models.CharField(max_length=255, blank=True, null=True)
     verified = models.BooleanField(default=False)
+    rejected = models.BooleanField(default=False)
 
     def _str_(self):
         return self.org_name

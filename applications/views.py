@@ -18,6 +18,7 @@ from django.db.models.functions import TruncMonth
 from django.utils import timezone
 from datetime import date
 from opportunities.models import Opportunity
+from users.views import IsAdminUser
 
 
 # ========== APPLICATIONS ==========
@@ -1148,3 +1149,144 @@ class OrganizationReportsView(APIView):
             'new_volunteers_per_month': new_volunteers_data,
             'opportunities_summary': opportunities_summary
         })
+
+
+from django.contrib.auth import get_user_model
+from django.db.models import Count, Sum
+from django.utils.dateparse import parse_date
+
+
+class AdminReportsView(APIView):
+    """GET /api/applications/admin-reports/ — Admin platform reports."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        UserModel = get_user_model()
+
+        date_from = parse_date(request.query_params.get('from', ''))
+        date_to = parse_date(request.query_params.get('to', ''))
+
+        if date_from and date_to and date_from > date_to:
+            return Response(
+                {'error': 'Invalid date range'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        users = UserModel.objects.all()
+        organizations = Organization.objects.all()
+        opportunities = Opportunity.objects.all()
+        applications = Application.objects.all()
+        participations = Participation.objects.filter(verified=True)
+
+        if date_from:
+            users = users.filter(created_at__date__gte=date_from)
+            organizations = organizations.filter(user__created_at__date__gte=date_from)
+            opportunities = opportunities.filter(created_at__date__gte=date_from)
+            applications = applications.filter(applied_date__date__gte=date_from)
+            participations = participations.filter(completion_date__gte=date_from)
+
+        if date_to:
+            users = users.filter(created_at__date__lte=date_to)
+            organizations = organizations.filter(user__created_at__date__lte=date_to)
+            opportunities = opportunities.filter(created_at__date__lte=date_to)
+            applications = applications.filter(applied_date__date__lte=date_to)
+            participations = participations.filter(completion_date__lte=date_to)
+
+        report_type = request.query_params.get('type', 'users')
+
+        if report_type == 'users':
+            data = {
+                'total': users.count(),
+                'volunteers': users.filter(role='volunteer').count(),
+                'organizations': users.filter(role='organization').count(),
+                'admins': users.filter(role='admin').count(),
+                'active': users.filter(is_active=True).count(),
+                'suspended': users.filter(is_active=False).count(),
+                'records': list(users.values(
+                    'id', 'username', 'email', 'role',
+                    'is_active', 'created_at'
+                ))
+            }
+
+        elif report_type == 'organizations':
+            data = {
+                'total': organizations.count(),
+                'verified': organizations.filter(verified=True).count(),
+                'pending': organizations.filter(verified=False).count(),
+                'records': list(organizations.values(
+                    'id', 'org_name', 'organization_type',
+                    'verified', 'user__email', 'user__created_at'
+                ))
+            }
+
+        elif report_type == 'opportunities':
+            data = {
+                'total': opportunities.count(),
+                'open': opportunities.filter(status='open').count(),
+                'closed': opportunities.filter(status='closed').count(),
+                'draft': opportunities.filter(status='draft').count(),
+                'records': list(opportunities.values(
+                    'id', 'title', 'organization__org_name',
+                    'category__name', 'location', 'status',
+                    'start_date', 'end_date', 'hours', 'created_at'
+                ))
+            }
+
+        elif report_type == 'applications':
+            total = applications.count()
+            accepted = applications.filter(status='accepted').count()
+
+            data = {
+                'total': total,
+                'under_review': applications.filter(status='under_review').count(),
+                'accepted': accepted,
+                'rejected': applications.filter(status='rejected').count(),
+                'withdrawn': applications.filter(status='withdrawn').count(),
+                'acceptance_rate': round(accepted / total * 100, 2) if total else 0,
+                'records': list(applications.values(
+                    'id', 'volunteer__username',
+                    'opportunity__title', 'status', 'applied_date'
+                ))
+            }
+
+        elif report_type == 'hours':
+            data = {
+                'total_hours': participations.aggregate(
+                    total=Sum('hours_completed')
+                )['total'] or 0,
+                'total_participations': participations.count(),
+                'records': list(participations.values(
+                    'volunteer__username',
+                    'opportunity__title',
+                    'hours_completed',
+                    'completion_date'
+                ))
+            }
+
+        elif report_type == 'monthly':
+            data = {
+                'users': list(users.values('created_at__month').annotate(
+                    total=Count('id')
+                ).order_by('created_at__month')),
+                'opportunities': list(opportunities.values('created_at__month').annotate(
+                    total=Count('id')
+                ).order_by('created_at__month')),
+                'applications': list(applications.values('applied_date__month').annotate(
+                    total=Count('id')
+                ).order_by('applied_date__month')),
+            }
+
+        else:
+            return Response(
+                {'error': 'Invalid report type'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        return Response({
+            'report_type': report_type,
+            'date_from': date_from,
+            'date_to': date_to,
+            'data': data
+        })
+

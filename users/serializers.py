@@ -18,6 +18,13 @@ class UserRegisterSerializer(serializers.ModelSerializer):
             'org_name', 'description', 'website'
         ]
 
+    def validate_role(self, value):
+        if value == 'admin':
+            raise serializers.ValidationError(
+                "Admin accounts can only be created by an existing administrator."
+            )
+        return value
+
     def create(self, validated_data):
         org_name = validated_data.pop('org_name', '')
         description = validated_data.pop('description', '')
@@ -63,6 +70,7 @@ class UserLoginSerializer(serializers.Serializer):
 
 
 
+
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -80,10 +88,17 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'bio',
             'profile_image',
             'cv',
-            'created_at'
+            'created_at',
+            'last_login',
+            'is_active'
         ]
-        read_only_fields = ['id', 'role', 'created_at']
-
+        read_only_fields = [
+            'id',
+            'role',
+            'created_at',
+            'last_login',
+            'is_active'
+        ]
 
 class OrganizationSerializer(serializers.ModelSerializer):
     class Meta:
@@ -103,11 +118,25 @@ class OrganizationSerializer(serializers.ModelSerializer):
 
         # ========== ADMIN SERIALIZERS ==========
 
+
 class AdminUserListSerializer(serializers.ModelSerializer):
     """Full user info for admin panel."""
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'phone', 'role', 'is_active', 'created_at']
+        fields = [
+            'id',
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+            'profile_image',
+            'role',
+            'is_active',
+            'is_superuser',
+            'created_at',
+            'last_login'
+        ]
 
 class AdminOrganizationSerializer(serializers.ModelSerializer):
     """Full organization info for admin panel."""
@@ -125,6 +154,7 @@ class AdminOrganizationSerializer(serializers.ModelSerializer):
     'instagram',
     'address',
     'verified',
+    'rejected',
     'user_info'
 ]
 
@@ -134,3 +164,28 @@ class AdminUserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['is_active']
+
+class AdminCreateUserSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, min_length=6)
+
+    class Meta:
+        model = User
+        fields = [
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'password',
+            'phone',
+            'profile_image'
+        ]
+
+    def create(self, validated_data):
+        password = validated_data.pop('password')
+
+        user = User(**validated_data)
+        user.role = 'admin'
+        user.set_password(password)
+        user.save()
+
+        return user

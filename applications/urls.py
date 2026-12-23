@@ -20,6 +20,7 @@ from .views import (
     GenerateAttendanceQRView,
     ScanAttendanceQRView,
     OrganizationReportsView,
+    AdminReportsView,
 )
 
 urlpatterns = [
@@ -47,6 +48,7 @@ urlpatterns = [
     OrganizationVolunteerRatingsView.as_view(),
     name='organization-volunteer-ratings'
 ),
+    path('admin-reports/', AdminReportsView.as_view(), name='admin-reports'),
     path('opportunity/<int:opportunity_id>/', OpportunityApplicationsView.as_view(), name='opportunity-applications'),
     path('<int:pk>/update-status/', ApplicationUpdateView.as_view(), name='application-update'),
     path('<int:pk>/withdraw/', WithdrawApplicationView.as_view(), name='application-withdraw'),
