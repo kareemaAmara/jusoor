@@ -272,7 +272,7 @@
                 Report Type
               </h5>
 
-              <div class="report-option active" onclick="selectReport(this)">
+              <div class="report-option active" data-report-type="users" onclick="selectReport(this)">
                 <i
                   class="fas fa-user report-option-icon"
                   style="color: #4f46e5"
@@ -285,7 +285,7 @@
                 </div>
               </div>
 
-              <div class="report-option" onclick="selectReport(this)">
+              <div class="report-option" data-report-type="organizations" onclick="selectReport(this)">
                 <i
                   class="far fa-building report-option-icon"
                   style="color: #0ea5e9"
@@ -298,7 +298,7 @@
                 </div>
               </div>
 
-              <div class="report-option" onclick="selectReport(this)">
+              <div class="report-option" data-report-type="opportunities" onclick="selectReport(this)">
                 <i
                   class="far fa-clipboard report-option-icon"
                   style="color: #f59e0b"
@@ -311,7 +311,7 @@
                 </div>
               </div>
 
-              <div class="report-option" onclick="selectReport(this)">
+              <div class="report-option" data-report-type="applications" onclick="selectReport(this)">
                 <i
                   class="fas fa-file-alt report-option-icon"
                   style="color: #ec4899"
@@ -324,7 +324,7 @@
                 </div>
               </div>
 
-              <div class="report-option" onclick="selectReport(this)">
+              <div class="report-option" data-report-type="hours" onclick="selectReport(this)">
                 <i
                   class="far fa-clock report-option-icon"
                   style="color: #22c55e"
@@ -337,7 +337,7 @@
                 </div>
               </div>
 
-              <div class="report-option" onclick="selectReport(this)">
+              <div class="report-option" data-report-type="monthly" onclick="selectReport(this)">
                 <i
                   class="far fa-calendar-alt report-option-icon"
                   style="color: #6366f1"
@@ -361,20 +361,20 @@
 
               <div class="date-input-group">
                 <label>From</label>
-                <input type="date" class="date-input" value="2026-01-01" />
+                <input type="date" class="date-input" id="dateFrom" value="2026-01-01" />
               </div>
 
               <div class="date-input-group" style="margin-bottom: 25px">
                 <label>To</label>
-                <input type="date" class="date-input" value="2026-09-19" />
+                <input type="date" class="date-input" id="dateTo" value="2026-12-31" />
               </div>
 
-              <button class="btn-generate">Generate Report</button>
+              <button class="btn-generate" id="generateReportBtn">Generate Report</button>
             </div>
           </div>
 
           <!-- Right Column: Results -->
-          <div class="panel">
+          <div class="panel" id="reportResults">
             <div class="empty-state">
               <i
                 class="fas fa-chart-bar"
@@ -435,14 +435,268 @@
       </main>
     </div>
 
-    <script>
-      function selectReport(element) {
-        document.querySelectorAll(".report-option").forEach((el) => {
-          el.classList.remove("active");
-        });
-        element.classList.add("active");
+    
+<script>
+  let selectedReportType = "users";
+  let currentReportData = null;
+
+  function selectReport(element) {
+    document.querySelectorAll(".report-option").forEach((el) => {
+      el.classList.remove("active");
+    });
+
+    element.classList.add("active");
+    selectedReportType = element.dataset.reportType;
+  }
+
+  const generateButton = document.getElementById("generateReportBtn");
+
+  generateButton.addEventListener("click", generateReport);
+
+  async function generateReport() {
+    const token = localStorage.getItem("accessToken");
+    const dateFrom = document.getElementById("dateFrom").value;
+    const dateTo = document.getElementById("dateTo").value;
+    const resultsPanel = document.getElementById("reportResults");
+
+    if (!token) {
+      resultsPanel.innerHTML = "<p>Please log in as an admin first.</p>";
+      return;
+    }
+
+    if (dateFrom && dateTo && dateFrom > dateTo) {
+      resultsPanel.innerHTML = "<p>Start date must be before end date.</p>";
+      return;
+    }
+
+    resultsPanel.innerHTML = "<p>Loading report...</p>";
+    generateButton.disabled = true;
+
+    try {
+      const params = new URLSearchParams({
+        type: selectedReportType,
+        from: dateFrom,
+        to: dateTo
+      });
+
+      const response = await fetch(
+        `http://127.0.0.1:8000/api/applications/admin-reports/?${params}`,
+        {
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+          }
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Unable to generate report.");
       }
-    </script>
-      <script src="../js/admin-api.js"></script>
-</body>
+
+      currentReportData = data.data;
+      displayReport(data.data);
+
+    } catch (error) {
+      resultsPanel.innerHTML =
+        `<p style="color:red;">${escapeHTML(error.message)}</p>`;
+    } finally {
+      generateButton.disabled = false;
+    }
+  }
+
+  
+function displayReport(data) {
+  const resultsPanel = document.getElementById("reportResults");
+
+  let html = `
+    <div style="padding:20px;">
+      <h3 style="color:#334155;">Report Results</h3>
+      <p style="color:#64748b;">
+        Report type: ${escapeHTML(selectedReportType)}
+      </p>
+      <button onclick="exportReport()"
+        style="background:#0d9488;color:white;border:0;padding:10px 18px;border-radius:6px;cursor:pointer;margin-bottom:20px;">
+        <i class="fas fa-download"></i> Export CSV
+      </button>
+  `;
+
+  if (selectedReportType === "monthly") {
+    Object.entries(data).forEach(([section, records]) => {
+      html += `
+        <h3 style="color:#334155;margin-top:20px;">
+          ${escapeHTML(section)}
+        </h3>
+      `;
+
+      if (Array.isArray(records) && records.length > 0) {
+        const columns = Object.keys(records[0]);
+
+        html += `
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+              <thead><tr>
+        `;
+
+        columns.forEach(column => {
+          html += `
+            <th style="padding:10px;background:#f1f5f9;text-align:left;">
+              ${escapeHTML(column.replaceAll("_", " "))}
+            </th>
+          `;
+        });
+
+        html += `</tr></thead><tbody>`;
+
+        records.forEach(record => {
+          html += `<tr>`;
+
+          columns.forEach(column => {
+            html += `
+              <td style="padding:10px;border-bottom:1px solid #e2e8f0;">
+                ${escapeHTML(record[column] ?? "")}
+              </td>
+            `;
+          });
+
+          html += `</tr>`;
+        });
+
+        html += `</tbody></table></div>`;
+      } else {
+        html += `<p style="color:#64748b;">No data available.</p>`;
+      }
+    });
+
+  } else {
+    if (data && typeof data === "object") {
+      html += `
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      `;
+
+      Object.entries(data)
+        .filter(([key]) => key !== "records")
+        .forEach(([key, value]) => {
+          html += `
+            <div style="background:#f1f5f9;padding:15px;border-radius:8px;min-width:120px;">
+              <strong>${escapeHTML(key.replaceAll("_", " "))}</strong>
+              <p style="font-size:20px;margin:8px 0 0;">
+                ${escapeHTML(value)}
+              </p>
+            </div>
+          `;
+        });
+
+      html += `</div>`;
+    }
+
+    if (Array.isArray(data.records) && data.records.length > 0) {
+      const columns = Object.keys(data.records[0]);
+
+      html += `
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead><tr>
+      `;
+
+      columns.forEach(column => {
+        html += `
+          <th style="padding:10px;background:#f1f5f9;text-align:left;">
+            ${escapeHTML(column.replaceAll("_", " "))}
+          </th>
+        `;
+      });
+
+      html += `</tr></thead><tbody>`;
+
+      data.records.forEach(record => {
+        html += `<tr>`;
+
+        columns.forEach(column => {
+          html += `
+            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">
+              ${escapeHTML(record[column] ?? "")}
+            </td>
+          `;
+        });
+
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table></div>`;
+    } else if (Array.isArray(data.records)) {
+      html += `<p>No records found for this report.</p>`;
+    }
+  }
+
+  html += `</div>`;
+  resultsPanel.innerHTML = html;
+}
+
+
+  function escapeHTML(value) {
+    const div = document.createElement("div");
+    div.textContent = String(value);
+    return div.innerHTML;
+  }
+
+  
+function exportReport() {
+  if (!currentReportData) return;
+
+  let rows = [];
+
+  if (selectedReportType === "monthly") {
+    Object.entries(currentReportData).forEach(([section, records]) => {
+      if (Array.isArray(records)) {
+        records.forEach(record => {
+          rows.push({
+            report_section: section,
+            ...record
+          });
+        });
+      }
+    });
+  } else if (Array.isArray(currentReportData.records)) {
+    rows = currentReportData.records;
+  } else {
+    rows = [currentReportData];
+  }
+
+  if (rows.length === 0) {
+    alert("There is no data to export.");
+    return;
+  }
+
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))];
+
+  const csv = [
+    columns.join(","),
+    ...rows.map(row =>
+      columns.map(column => {
+        const value = row[column] ?? "";
+        return `"${String(value).replace(/"/g, '""')}"`;
+      }).join(",")
+    )
+  ].join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `${selectedReportType}_report.csv`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+</script>
+
+  </body>
 </html>

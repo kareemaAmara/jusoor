@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jusoor - My Applications</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body class="bg-light dashboard-body">
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="logo" style="text-decoration: none">
+          <img src="../image/logo.png" alt="Jusoor Logo" style="width: 32px; height: 32px; border-radius: 50%" />
+          <div class="logo-text">
+            <h1 style="font-size: 1.1rem; margin: 0; color: white">JUSOOR</h1>
+            <p style="font-size: 0.5rem; margin: 0; opacity: 0.8; color: white">
+              TURN YOUR TIME INTO EXPERIENCE
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <a href="applications.html" class="nav-item active">
+          <i class="far fa-file-alt"></i> My Applications
+        </a>
+        <a href="hours.html" class="nav-item">
+          <i class="far fa-clock"></i> Volunteer Hours
+        </a>
+        <a href="profile.html" class="nav-item">
+          <i class="far fa-user"></i> Profile
+        </a>
+        <a href="notifications.html" class="nav-item">
+          <i class="far fa-bell"></i> Notifications
+        </a>
+        <a href="../index.html" class="nav-item" style="margin-top: 20px">
+          <i class="fas fa-sign-out-alt" style="width: 25px"></i> Logout
+        </a>
+      </nav>
+
+      <div class="sidebar-footer-card">
+        <div class="card-indicator"></div>
+        <h6>Volunteer</h6>
+        <p>Track your volunteer journey</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Header -->
+      <header class="dashboard-header mb-4">
+        <div>
+          <h2>My Applications</h2>
+          <p class="text-muted text-sm">
+            Track and manage your volunteer applications
+          </p>
+        </div>
+            </header>
+
+      <!-- QR Attendance Scanner -->
+      <div class="content-box" style="padding: 25px; margin-bottom: 25px;">
+        <h3 style="font-size: 1.1rem; font-weight: 600; color: #1e293b; margin-bottom: 10px;">
+          <i class="fas fa-qrcode"></i> Scan QR Attendance
+        </h3>
+
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">
+          Scan the organization's QR code to record your attendance.
+        </p>
+
+        <button id="startAttendanceScanner" class="btn btn-primary" style="padding: 12px 20px;">
+          <i class="fas fa-camera"></i> Start Scanner
+        </button>
+
+        <div id="attendanceScanner" style="max-width: 400px; margin-top: 20px;"></div>
+
+        <p id="attendanceScanMessage" style="margin-top: 15px; font-weight: 500;"></p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="app-filters mb-4">
+        <a href="#" class="app-filter-tab active" data-filter="all">
+          All Applications (0)
+        </a>
+        <a href="#" class="app-filter-tab" data-filter="accepted">
+          Accepted (0)
+        </a>
+        <a href="#" class="app-filter-tab" data-filter="pending">
+          Pending (0)
+        </a>
+        <a href="#" class="app-filter-tab" data-filter="completed">
+          Completed (0)
+        </a>
+        <a href="#" class="app-filter-tab" data-filter="rejected">
+          Rejected (0)
+        </a>
+      </div>
+
+      <!-- Applications List -->
+      <div class="applications-container" id="applicationsContainer">
+        <p class="text-muted">Loading applications...</p>
+      </div>
+    </main>
+    
+    <!-- Script -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

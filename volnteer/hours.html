@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jusoor - Volunteer Hours</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body class="bg-light dashboard-body">
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="logo" style="text-decoration: none">
+          <img src="../image/logo.png" alt="Jusoor Logo" style="width: 32px; height: 32px; border-radius: 50%" />
+          <div class="logo-text">
+            <h1 style="font-size: 1.1rem; margin: 0; color: white">JUSOOR</h1>
+            <p style="font-size: 0.5rem; margin: 0; opacity: 0.8; color: white">
+              TURN YOUR TIME INTO EXPERIENCE
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <a href="applications.html" class="nav-item">
+          <i class="far fa-file-alt"></i> My Applications
+        </a>
+        <a href="hours.html" class="nav-item active">
+          <i class="far fa-clock"></i> Volunteer Hours
+        </a>
+        <a href="profile.html" class="nav-item">
+          <i class="far fa-user"></i> Profile
+        </a>
+        <a href="notifications.html" class="nav-item">
+          <i class="far fa-bell"></i> Notifications
+        </a>
+        <a href="../index.html" class="nav-item" style="margin-top: 20px">
+          <i class="fas fa-sign-out-alt" style="width: 25px"></i> Logout
+        </a>
+      </nav>
+
+      <div class="sidebar-footer-card">
+        <div class="card-indicator"></div>
+        <h6>Volunteer</h6>
+        <p>Track your volunteer journey</p>
+      </div>
+    </aside>
+
+    
+<!-- Main Content -->
+<main class="dashboard-main">
+  <!-- Header -->
+  <header class="dashboard-header mb-4">
+    <div>
+      <h2>Volunteer Hours</h2>
+      <p class="text-muted text-sm">
+        Track your volunteer hours and achievements
+      </p>
+    </div>
+    <button class="btn btn-primary" id="exportHoursReportBtn">
+      <i class="fas fa-download mr-2"></i> Export Report
+    </button>
+  </header>
+
+  <!-- Stats Row -->
+  <div class="stats-grid mb-4" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="stat-card content-box">
+      <div class="stat-header">
+        <span class="text-muted text-sm">Total Hours</span>
+        <i class="fas fa-arrow-trend-up text-green"></i>
+      </div>
+      <h3 id="totalHours">0</h3>
+      <p class="stat-trend text-green" id="monthlyHours">0 hours this month</p>
+    </div>
+
+    <div class="stat-card content-box">
+      <div class="stat-header">
+        <span class="text-muted text-sm">Activities Completed</span>
+        <i class="fas fa-award text-green"></i>
+      </div>
+      <h3 id="totalActivities">0</h3>
+      <p class="stat-trend text-muted" id="organizationsCount">Across 0 organizations</p>
+    </div>
+
+
+        <div class="stat-card content-box">
+          <div class="stat-header">
+            <span class="text-muted text-sm">Certificates Earned</span>
+            <i class="fas fa-award text-green"></i>
+          </div>
+          <h3 id="certificatesCount">0</h3>
+          <p class="stat-trend text-muted">Ready to download</p>
+        </div>
+      </div>
+      <!-- Yearly Goal Section -->
+<div class="content-box mb-4">
+    <div class="d-flex justify-content-between align-items-start mb-1">
+        <div>
+            <h5 class="mb-0">2026 Yearly Goal</h5>
+            <p class="text-sm text-muted mb-4">
+                Track your progress towards your annual volunteer goal
+            </p>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end mb-2">
+        <h3 class="mb-0" id="yearlyHours">0 hours</h3>
+        <span class="text-sm text-muted">of 200 hours goal</span>
+    </div>
+
+    <div class="progress-track mb-2">
+        <div class="progress-fill" id="yearlyProgress" style="width: 0%"></div>
+    </div>
+
+    <p class="text-sm text-muted mb-0" id="yearlyRemaining">
+        200 hours remaining • 0% complete
+    </p>
+</div>
+
+      <!-- Charts Section -->
+      <div class="dashboard-split mb-4">
+        <!-- Monthly Breakdown -->
+<div class="content-box">
+    <h5 class="mb-4">Monthly Breakdown</h5>
+
+    <div class="bar-chart-wrapper" id="monthlyChart">
+        <p class="text-muted">Loading monthly hours...</p>
+    </div>
+</div>
+
+        
+<!-- Hours by Category -->
+<div class="content-box">
+    <h5 class="mb-4">Hours by Category</h5>
+
+    <div class="pie-chart-container mb-4">
+        <div class="pie-chart" id="categoryPieChart"></div>
+    </div>
+
+    <div class="category-legend" id="categoryLegend">
+        <p class="text-muted">Loading category hours...</p>
+    </div>
+</div>
+
+
+      <!-- Activity Log Section -->
+      <div class="content-box mb-4 p-0">
+        <div class="p-4 border-bottom">
+          <h5 class="mb-0">Activity Log</h5>
+        </div>
+        <div class="table-responsive">
+          <table class="activity-table w-100">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Organization</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Hours</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="activityLogBody">
+              <tr>
+                <td colspan="6" class="text-center">Loading activities...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- My Certificates Section -->
+      <div class="content-box mb-5">
+        <h5 class="mb-4">My Certificates</h5>
+
+        <div class="certificates-grid" id="certificatesGrid">
+          <p class="text-muted">Loading certificates...</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+
+</html>

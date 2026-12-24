@@ -295,419 +295,313 @@
         </div>
 
         <!-- Filters -->
-        <div
-          style="display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap"
-          id="filtersContainer"
-        >
-          <button class="filter-pill active" data-filter="all">All</button>
-          <button class="filter-pill" data-filter="Organization">
-            Organizations
-            <span style="font-size: 0.75rem; color: #94a3b8">(1)</span>
-          </button>
-          <button class="filter-pill" data-filter="User">
-            Users <span style="font-size: 0.75rem; color: #94a3b8">(2)</span>
-          </button>
-          <button class="filter-pill" data-filter="Opportunity">
-            Opportunities
-            <span style="font-size: 0.75rem; color: #94a3b8">(1)</span>
-          </button>
-          <button class="filter-pill" data-filter="Report">
-            Reported <span style="font-size: 0.75rem; color: #94a3b8">(1)</span>
-          </button>
-          <button class="filter-pill" data-filter="Verification">
-            Verification
-            <span style="font-size: 0.75rem; color: #94a3b8">(1)</span>
-          </button>
-          <button class="filter-pill" data-filter="System">
-            System <span style="font-size: 0.75rem; color: #94a3b8">(1)</span>
-          </button>
-        </div>
+<div
+  style="display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap"
+  id="filtersContainer"
+>
+  <button class="filter-pill active" data-filter="all">All</button>
+
+  <button class="filter-pill" data-filter="application_status">
+    Application Status
+  </button>
+
+  <button class="filter-pill" data-filter="new_opportunity">
+    New Opportunity
+  </button>
+
+  <button class="filter-pill" data-filter="reminder">
+    Reminder
+  </button>
+
+  <button class="filter-pill" data-filter="message">
+    Message
+  </button>
+
+  <button class="filter-pill" data-filter="system">
+    System
+  </button>
+</div>
 
         <!-- Notification List -->
-        <div id="notificationsList">
-          <div class="notification-card unread" data-category="Organization">
-            <div class="notification-icon-wrapper bg-org">
-              <i class="far fa-building"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  New Organization Registration
-                </h4>
-                <span class="unread-dot"></span>
-                <span class="badge bg-org">Organization</span>
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                Tech4Good has submitted a registration request and is awaiting
-                verification.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >10 min ago</span
-                >
-                <button class="btn-link btn-read" onclick="markAsRead(this)">
-                  Mark as read
-                </button>
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="notification-card unread" data-category="Verification">
-            <div class="notification-icon-wrapper bg-verify">
-              <i class="fas fa-check"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  Verification Request
-                </h4>
-                <span class="unread-dot"></span>
-                <span class="badge bg-verify">Verification</span>
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                Salam Relief has submitted documents for organization
-                verification.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >25 min ago</span
-                >
-                <button class="btn-link btn-read" onclick="markAsRead(this)">
-                  Mark as read
-                </button>
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="notification-card unread" data-category="User">
-            <div class="notification-icon-wrapper bg-user">
-              <i class="far fa-user"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  New User Registration
-                </h4>
-                <span class="unread-dot"></span>
-                <span class="badge bg-user">User</span>
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                Fatima Zahra joined as a volunteer.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >1 hr ago</span
-                >
-                <button class="btn-link btn-read" onclick="markAsRead(this)">
-                  Mark as read
-                </button>
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="notification-card" data-category="Opportunity">
-            <div class="notification-icon-wrapper bg-opp">
-              <i class="far fa-clipboard"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  New Opportunity Posted
-                </h4>
-                <span class="badge bg-opp" style="margin-left: 10px"
-                  >Opportunity</span
-                >
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                Green Earth SA posted "Beach Cleanup Drive" with 40 volunteer
-                slots.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >2 hrs ago</span
-                >
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="notification-card unread" data-category="Report">
-            <div class="notification-icon-wrapper bg-report">
-              <i class="fas fa-exclamation-triangle"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  Reported Content
-                </h4>
-                <span class="unread-dot"></span>
-                <span class="badge bg-report">Report</span>
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                A user reported opportunity #209 for inappropriate content.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >3 hrs ago</span
-                >
-                <button class="btn-link btn-read" onclick="markAsRead(this)">
-                  Mark as read
-                </button>
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="notification-card" data-category="System">
-            <div class="notification-icon-wrapper bg-sys">
-              <i class="fas fa-cog"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  System Alert
-                </h4>
-                <span class="badge bg-sys" style="margin-left: 10px"
-                  >System</span
-                >
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                Scheduled maintenance window: Sep 22, 2026 02:00-04:00 AST.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >5 hrs ago</span
-                >
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="notification-card" data-category="User">
-            <div class="notification-icon-wrapper bg-user">
-              <i class="far fa-user"></i>
-            </div>
-            <div style="flex: 1">
-              <div
-                style="display: flex; align-items: center; margin-bottom: 5px"
-              >
-                <h4
-                  style="
-                    margin: 0;
-                    color: #1e293b;
-                    font-size: 1rem;
-                    font-weight: 600;
-                  "
-                >
-                  New User Registration
-                </h4>
-                <span class="badge bg-user" style="margin-left: 10px"
-                  >User</span
-                >
-              </div>
-              <p style="margin: 0 0 10px 0; color: #475569; font-size: 0.9rem">
-                Ahmed Sami joined as an organization representative.
-              </p>
-              <div style="display: flex; align-items: center">
-                <span
-                  style="color: #94a3b8; font-size: 0.8rem; margin-right: 15px"
-                  >8 hrs ago</span
-                >
-                <button
-                  class="btn-link btn-delete"
-                  onclick="deleteNotification(this)"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+<div id="notificationsList"></div>
       </main>
     </div>
 
-    <script>
-      // Update Unread Count Text
-      function updateUnreadCount() {
-        const unreadCount = document.querySelectorAll(
-          ".notification-card.unread",
-        ).length;
-        const textElement = document.getElementById("unreadCountText");
-        if (unreadCount === 0) {
-          textElement.textContent = "No unread notifications";
-        } else if (unreadCount === 1) {
-          textElement.textContent = "1 unread notification";
-        } else {
-          textElement.textContent = unreadCount + " unread notifications";
-        }
+    
+<script>
+  const API_URL = "http://127.0.0.1:8000/api/notifications/";
+
+  let allNotifications = [];
+
+  // Get the login token
+  function getHeaders() {
+    const token = localStorage.getItem("accessToken");
+
+    return {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json"
+    };
+  }
+
+  // Prevent unsafe HTML from notification text
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  // Get notification type information
+  function getNotificationType(type) {
+    const types = {
+      application_status: {
+        label: "Application Status",
+        icon: "fa-file-alt",
+        color: "bg-user"
+      },
+      new_opportunity: {
+        label: "New Opportunity",
+        icon: "fa-clipboard",
+        color: "bg-opp"
+      },
+      reminder: {
+        label: "Reminder",
+        icon: "fa-bell",
+        color: "bg-verify"
+      },
+      message: {
+        label: "Message",
+        icon: "fa-envelope",
+        color: "bg-user"
+      },
+      system: {
+        label: "System",
+        icon: "fa-cog",
+        color: "bg-sys"
       }
+    };
 
-      // Mark Single as Read
-      function markAsRead(btn) {
-        const card = btn.closest(".notification-card");
+    return types[type] || {
+      label: "Notification",
+      icon: "fa-bell",
+      color: "bg-sys"
+    };
+  }
 
-        // Remove unread border
-        card.classList.remove("unread");
+  // Update unread notifications count
+  function updateUnreadCount() {
+    const unreadCount = allNotifications.filter(
+      notification => !notification.is_read
+    ).length;
 
-        // Remove blue dot
-        const dot = card.querySelector(".unread-dot");
-        if (dot) {
-          dot.remove();
-        }
+    const textElement = document.getElementById("unreadCountText");
 
-        // Adjust margin for badge if dot is removed so it spacing looks right
-        const badge = card.querySelector(".badge");
-        if (badge) {
-          badge.style.marginLeft = "10px";
-        }
+    if (unreadCount === 0) {
+      textElement.textContent = "No unread notifications";
+    } else if (unreadCount === 1) {
+      textElement.textContent = "1 unread notification";
+    } else {
+      textElement.textContent = unreadCount + " unread notifications";
+    }
+  }
 
-        // Remove the "Mark as read" button itself
-        btn.remove();
+  // Display notifications
+  function displayNotifications(notifications) {
+    const container = document.getElementById("notificationsList");
 
-        updateUnreadCount();
-      }
+    if (notifications.length === 0) {
+      container.innerHTML = "<p>No notifications found.</p>";
+      return;
+    }
 
-      // Mark All as Read
-      function markAllAsRead() {
-        const readButtons = document.querySelectorAll(".btn-read");
-        readButtons.forEach((btn) => {
-          markAsRead(btn);
-        });
-      }
+    container.innerHTML = notifications.map(notification => {
+      const type = getNotificationType(notification.type);
+      const unreadClass = notification.is_read ? "" : "unread";
 
-      // Delete Notification
-      function deleteNotification(btn) {
-        const card = btn.closest(".notification-card");
-        card.style.opacity = "0";
-        setTimeout(() => {
-          card.remove();
-          updateUnreadCount();
-        }, 300);
-      }
+      const date = notification.created_at
+        ? new Date(notification.created_at).toLocaleString()
+        : "";
 
-      // Filter Logic
-      document.querySelectorAll(".filter-pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          // Remove active class from all
-          document
-            .querySelectorAll(".filter-pill")
-            .forEach((p) => p.classList.remove("active"));
+      return `
+        <div class="notification-card ${unreadClass}"
+             data-id="${notification.id}"
+             data-category="${escapeHTML(notification.type)}"
+             style="display: flex;">
 
-          // Add active to clicked
-          pill.classList.add("active");
+          <div class="notification-icon-wrapper ${type.color}">
+            <i class="far ${type.icon}"></i>
+          </div>
 
-          const filterValue = pill.getAttribute("data-filter");
-          const cards = document.querySelectorAll(".notification-card");
+          <div style="flex: 1">
+            <div style="display: flex; align-items: center; margin-bottom: 5px">
+              <h4>${escapeHTML(notification.title)}</h4>
 
-          cards.forEach((card) => {
-            if (
-              filterValue === "all" ||
-              card.getAttribute("data-category") === filterValue
-            ) {
-              card.style.display = "flex";
-            } else {
-              card.style.display = "none";
-            }
-          });
-        });
+              ${notification.is_read ? "" : '<span class="unread-dot"></span>'}
+
+              <span class="badge">${type.label}</span>
+            </div>
+
+            <p>${escapeHTML(notification.message)}</p>
+
+            <small>${escapeHTML(date)}</small>
+
+            <div style="margin-top: 10px">
+              ${notification.is_read ? "" : `
+                <button class="btn-read" onclick="markAsRead(this)">
+                  Mark as read
+                </button>
+              `}
+
+              <button onclick="deleteNotification(this)">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Load notifications from backend
+  async function loadNotifications() {
+    const container = document.getElementById("notificationsList");
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "GET",
+        headers: getHeaders()
       });
 
-      // Initialize count on load
+      if (!response.ok) {
+        throw new Error("Unable to load notifications. Please check your login.");
+      }
+
+      const data = await response.json();
+
+      allNotifications = Array.isArray(data)
+        ? data
+        : (data.results || []);
+
+      displayNotifications(allNotifications);
       updateUnreadCount();
-    </script>
-      <script src="../js/admin-api.js"></script>
-</body>
+
+    } catch (error) {
+      container.innerHTML = `<p>${escapeHTML(error.message)}</p>`;
+    }
+  }
+
+  // Mark one notification as read
+  async function markAsRead(btn) {
+    const card = btn.closest(".notification-card");
+    const id = card.dataset.id;
+
+    try {
+      const response = await fetch(`${API_URL}${id}/read/`, {
+        method: "PUT",
+        headers: getHeaders()
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not mark notification as read.");
+      }
+
+      const notification = allNotifications.find(item => item.id == id);
+
+      if (notification) {
+        notification.is_read = true;
+      }
+
+      loadNotifications();
+
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  // Mark all notifications as read
+  async function markAllAsRead() {
+    try {
+      const response = await fetch(`${API_URL}read-all/`, {
+        method: "PUT",
+        headers: getHeaders()
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not mark all notifications as read.");
+      }
+
+      await loadNotifications();
+
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  // Delete one notification
+  async function deleteNotification(btn) {
+    const card = btn.closest(".notification-card");
+    const id = card.dataset.id;
+
+    try {
+      const response = await fetch(`${API_URL}${id}/`, {
+        method: "DELETE",
+        headers: getHeaders()
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not delete notification.");
+      }
+
+      allNotifications = allNotifications.filter(
+        notification => notification.id != id
+      );
+
+      displayNotifications(getFilteredNotifications());
+      updateUnreadCount();
+
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  // Get notifications according to selected filter
+  function getFilteredNotifications() {
+    const activeFilter = document.querySelector(
+      ".filter-pill.active"
+    );
+
+    const filterValue = activeFilter
+      ? activeFilter.dataset.filter
+      : "all";
+
+    if (filterValue === "all") {
+      return allNotifications;
+    }
+
+    return allNotifications.filter(
+      notification => notification.type === filterValue
+    );
+  }
+
+  // Filter notifications
+  document.querySelectorAll(".filter-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pill").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      pill.classList.add("active");
+
+      displayNotifications(getFilteredNotifications());
+    });
+  });
+
+  // Load notifications when page opens
+  loadNotifications();
+</script>
+
+  </body>
 </html>
