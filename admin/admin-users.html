@@ -284,19 +284,7 @@
               Manage all registered accounts on the platform
             </p>
           </div>
-          <button
-            style="
-              background-color: #22c55e;
-              color: white;
-              border: none;
-              padding: 10px 20px;
-              border-radius: 6px;
-              font-weight: 600;
-              cursor: pointer;
-            "
-          >
-            + Add User
-          </button>
+          
         </div>
 
         <!-- Stats Grid -->
@@ -330,7 +318,7 @@
                 margin: 0 0 5px 0;
               "
             >
-              5,234
+              <span id="totalUsersCount">0</span>
             </h3>
             <p style="color: #22c55e; font-size: 0.75rem; margin: 0">
               All accounts
@@ -359,7 +347,7 @@
                 margin: 0 0 5px 0;
               "
             >
-              5,184
+              <span id="activeUsersCount">0</span>
             </h3>
             <p style="color: #22c55e; font-size: 0.75rem; margin: 0">
               Currently active
@@ -388,7 +376,7 @@
                 margin: 0 0 5px 0;
               "
             >
-              4,200
+              <span id="volunteersCount">0</span>
             </h3>
             <p style="color: #22c55e; font-size: 0.75rem; margin: 0">
               Registered volunteers
@@ -417,7 +405,7 @@
                 margin: 0 0 5px 0;
               "
             >
-              38
+              <span id="suspendedUsersCount">0</span>
             </h3>
             <p style="color: #ef4444; font-size: 0.75rem; margin: 0">
               Suspended accounts
@@ -478,828 +466,13 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr
-                data-role="Volunteer"
-                data-status="Active"
-                data-date="2026-01-15"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      SA
-                    </div>
-                    <span style="font-weight: 500">Sara Al-Ahmadi</span>
-                  </div>
-                </td>
-                <td>sara@example.com</td>
-                <td><span class="badge badge-volunteer">Volunteer</span></td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>2026-01-15</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr
-                data-role="Volunteer"
-                data-status="Active"
-                data-date="2026-02-20"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      MK
-                    </div>
-                    <span style="font-weight: 500">Mohammed Khalid</span>
-                  </div>
-                </td>
-                <td>mkhalid@example.com</td>
-                <td><span class="badge badge-volunteer">Volunteer</span></td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>2026-02-20</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr
-                data-role="Organization"
-                data-status="Active"
-                data-date="2026-03-05"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      LH
-                    </div>
-                    <span style="font-weight: 500">Lina Hassan</span>
-                  </div>
-                </td>
-                <td>lina@example.com</td>
-                <td><span class="badge badge-org">Organization</span></td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>2026-03-05</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr
-                data-role="Volunteer"
-                data-status="Suspended"
-                data-date="2025-11-10"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      OF
-                    </div>
-                    <span style="font-weight: 500">Omar Farouq</span>
-                  </div>
-                </td>
-                <td>omar.f@example.com</td>
-                <td><span class="badge badge-volunteer">Volunteer</span></td>
-                <td><span class="badge badge-suspended">Suspended</span></td>
-                <td>2025-11-10</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr data-role="Admin" data-status="Active" data-date="2025-06-01">
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      NR
-                    </div>
-                    <span style="font-weight: 500">Nour Al-Rashid</span>
-                  </div>
-                </td>
-                <td>nour@example.com</td>
-                <td><span class="badge badge-admin">Admin</span></td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>2025-06-01</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr
-                data-role="Volunteer"
-                data-status="Active"
-                data-date="2026-05-18"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      KM
-                    </div>
-                    <span style="font-weight: 500">Khalid Mansour</span>
-                  </div>
-                </td>
-                <td>khalid.m@example.com</td>
-                <td><span class="badge badge-volunteer">Volunteer</span></td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>2026-05-18</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr
-                data-role="Volunteer"
-                data-status="Suspended"
-                data-date="2026-04-02"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      FZ
-                    </div>
-                    <span style="font-weight: 500">Fatima Zahra</span>
-                  </div>
-                </td>
-                <td>fzahra@example.com</td>
-                <td><span class="badge badge-volunteer">Volunteer</span></td>
-                <td><span class="badge badge-suspended">Suspended</span></td>
-                <td>2026-04-02</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr
-                data-role="Organization"
-                data-status="Active"
-                data-date="2026-07-11"
-              >
-                <td>
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <div class="avatar" style="background-color: #0ea5e9">
-                      AS
-                    </div>
-                    <span style="font-weight: 500">Ahmed Sami</span>
-                  </div>
-                </td>
-                <td>ahmed.s@example.com</td>
-                <td><span class="badge badge-org">Organization</span></td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>2026-07-11</td>
-                <td>
-                  <div style="position: relative; display: inline-block">
-                    <button
-                      onclick="toggleActionDropdown(this)"
-                      style="
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 4px;
-                        padding: 4px 10px;
-                        font-size: 0.75rem;
-                        color: #64748b;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        gap: 5px;
-                      "
-                    >
-                      Actions <i class="fas fa-caret-down"></i>
-                    </button>
-                    <div
-                      class="action-dropdown"
-                      style="
-                        display: none;
-                        position: absolute;
-                        right: 0;
-                        top: 100%;
-                        margin-top: 5px;
-                        background: white;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 6px;
-                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        width: 140px;
-                        z-index: 10;
-                      "
-                    >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >View User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #1e293b;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Edit User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #d97706;
-                          border-bottom: 1px solid #f1f5f9;
-                        "
-                        >Suspend User</a
-                      >
-                      <a
-                        href="#"
-                        style="
-                          display: block;
-                          padding: 10px 15px;
-                          text-decoration: none;
-                          font-size: 0.8rem;
-                          color: #e11d48;
-                        "
-                        >Delete User</a
-                      >
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="usersTableBody">
+  <tr>
+    <td colspan="6" style="text-align: center; padding: 25px;">
+      Loading users...
+    </td>
+  </tr>
+</tbody>
           </table>
           <div
             style="
@@ -1359,77 +532,231 @@
       </main>
     </div>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const searchInput = document.getElementById("searchInput");
-        const roleFilter = document.getElementById("roleFilter");
-        const statusFilter = document.getElementById("statusFilter");
-        const dateFilter = document.getElementById("dateFilter");
-        const tableRows = document.querySelectorAll("#usersTable tbody tr");
-        const showingCount = document.getElementById("showingCount");
+    
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const API_URL = "http://127.0.0.1:8000/api/users/admin/users/";
+    const tbody = document.getElementById("usersTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const roleFilter = document.getElementById("roleFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const dateFilter = document.getElementById("dateFilter");
+    const showingCount = document.getElementById("showingCount");
 
-        function filterTable() {
-          const searchTerm = searchInput.value.toLowerCase();
-          const roleValue = roleFilter.value;
-          const statusValue = statusFilter.value;
-          const dateValue = dateFilter.value;
+    let allUsers = [];
 
-          let visibleCount = 0;
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
 
-          tableRows.forEach((row) => {
-            const textContent = row.textContent.toLowerCase();
-            const rowRole = row.getAttribute("data-role");
-            const rowStatus = row.getAttribute("data-status");
-            const rowDate = row.getAttribute("data-date");
+    function displayDate(date) {
+      if (!date) return "—";
+      return new Date(date).toLocaleDateString();
+    }
 
-            const matchesSearch = textContent.includes(searchTerm);
-            const matchesRole = roleValue === "all" || rowRole === roleValue;
-            const matchesStatus =
-              statusValue === "all" || rowStatus === statusValue;
-            const matchesDate = !dateValue || rowDate === dateValue;
+    function renderUsers(users) {
+      tbody.innerHTML = "";
 
-            if (matchesSearch && matchesRole && matchesStatus && matchesDate) {
-              row.style.display = "";
-              visibleCount++;
-            } else {
-              row.style.display = "none";
-            }
-          });
-
-          showingCount.textContent =
-            "Showing " + visibleCount + " of " + tableRows.length + " users";
-        }
-
-        searchInput.addEventListener("input", filterTable);
-        roleFilter.addEventListener("change", filterTable);
-        statusFilter.addEventListener("change", filterTable);
-        dateFilter.addEventListener("change", filterTable);
-      });
-
-      function toggleActionDropdown(btn) {
-        // Close all other dropdowns
-        document.querySelectorAll(".action-dropdown").forEach((dropdown) => {
-          if (dropdown !== btn.nextElementSibling) {
-            dropdown.style.display = "none";
-          }
-        });
-        // Toggle the current one
-        const dropdown = btn.nextElementSibling;
-        dropdown.style.display =
-          dropdown.style.display === "block" ? "none" : "block";
+      if (users.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:25px;">
+              No users found.
+            </td>
+          </tr>`;
+        showingCount.textContent = "Showing 0 users";
+        return;
       }
 
-      // Close dropdown when clicking outside
-      document.addEventListener("click", function (event) {
-        if (
-          !event.target.closest(".position-relative") &&
-          !event.target.closest('button[onclick^="toggleAction"]')
-        ) {
-          document.querySelectorAll(".action-dropdown").forEach((dropdown) => {
-            dropdown.style.display = "none";
-          });
-        }
+      users.forEach((user) => {
+        const role = user.is_superuser
+  ? "admin"
+  : String(user.role || "unknown").toLowerCase();
+        const roleName = role.charAt(0).toUpperCase() + role.slice(1);
+        const status = user.is_active ? "Active" : "Suspended";
+        const date = user.created_at
+          ? new Date(user.created_at).toISOString().split("T")[0]
+          : "";
+
+        const row = document.createElement("tr");
+        row.dataset.role = roleName;
+        row.dataset.status = status;
+        row.dataset.date = date;
+
+        row.innerHTML = `
+          <td>${escapeHTML(user.username)}</td>
+          <td>${escapeHTML(user.email)}</td>
+          <td>${escapeHTML(roleName)}</td>
+          <td>${status}</td>
+          <td>${escapeHTML(displayDate(user.created_at))}</td>
+          <td>
+            <button type="button" onclick="viewUser(${Number(user.id)})">
+              View
+            </button>
+            <button type="button" onclick="toggleUserStatus(${Number(user.id)})">
+              ${user.is_active ? "Suspend" : "Activate"}
+            </button>
+          </td>
+        `;
+
+        tbody.appendChild(row);
       });
-    </script>
+
+      showingCount.textContent =
+        `Showing ${users.length} of ${allUsers.length} users`;
+    }
+
+    function filterUsers() {
+      const search = searchInput.value.toLowerCase();
+      const role = roleFilter.value;
+      const status = statusFilter.value;
+      const date = dateFilter.value;
+
+      const filtered = allUsers.filter((user) => {
+        const roleName = user.is_superuser
+  ? "Admin"
+  : String(user.role || "unknown")
+      .toLowerCase()
+      .replace(/^./, (letter) => letter.toUpperCase());
+
+        const userStatus = user.is_active ? "Active" : "Suspended";
+        const userDate = user.created_at
+          ? new Date(user.created_at).toISOString().split("T")[0]
+          : "";
+
+        const matchesSearch =
+          `${user.username} ${user.email}`.toLowerCase().includes(search);
+
+        const matchesRole = role === "all" || roleName === role;
+        const matchesStatus = status === "all" || userStatus === status;
+        const matchesDate = !date || userDate === date;
+
+        return matchesSearch && matchesRole && matchesStatus && matchesDate;
+      });
+
+      renderUsers(filtered);
+    }
+
+    async function loadUsers() {
+      const token = localStorage.getItem("accessToken");
+
+      if (!token) {
+        tbody.innerHTML = `
+          <tr><td colspan="6" style="text-align:center;">
+            Please log in as an administrator.
+          </td></tr>`;
+        return;
+      }
+
+      try {
+        const response = await fetch(API_URL, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 403
+              ? "Access denied. Please log in with an administrator account."
+              : `Server error: ${response.status}`
+          );
+        }
+
+        const data = await response.json();
+        allUsers = Array.isArray(data) ? data : (data.results || []);
+        document.getElementById("totalUsersCount").textContent = allUsers.length;
+
+document.getElementById("activeUsersCount").textContent =
+  allUsers.filter(user => user.is_active).length;
+
+document.getElementById("volunteersCount").textContent =
+  allUsers.filter(user => user.role === "volunteer").length;
+
+document.getElementById("suspendedUsersCount").textContent =
+  allUsers.filter(user => !user.is_active).length;
+
+        filterUsers();
+
+      } catch (error) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; color:#dc2626; padding:20px;">
+              ${escapeHTML(error.message)}
+            </td>
+          </tr>`;
+        showingCount.textContent = "Unable to load users";
+      }
+    }
+
+    window.viewUser = async function(id) {
+      const token = localStorage.getItem("accessToken");
+
+      try {
+        const response = await fetch(`${API_URL}${id}/`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error("Could not load user details.");
+
+        const user = await response.json();
+
+        alert(
+          `Username: ${user.username}\n` +
+          `Email: ${user.email}\n` +
+          `Role: ${user.role}\n` +
+          `Status: ${user.is_active ? "Active" : "Suspended"}`
+        );
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    window.toggleUserStatus = async function(id) {
+      const token = localStorage.getItem("accessToken");
+      const user = allUsers.find((item) => item.id === id);
+
+      if (!user) return;
+
+      const action = user.is_active ? "suspend" : "activate";
+
+      if (!confirm(`Are you sure you want to ${action} this user?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}${id}/toggle-status/`, {
+          method: "PUT",
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error("Could not update user status.");
+
+        await loadUsers();
+        alert("User status updated successfully.");
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    [searchInput, roleFilter, statusFilter, dateFilter].forEach((element) => {
+      if (element) {
+        element.addEventListener(
+          element === searchInput ? "input" : "change",
+          filterUsers
+        );
+      }
+    });
+
+    loadUsers();
+  });
+</script>
+
   </body>
 </html>
