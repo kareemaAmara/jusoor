@@ -20,18 +20,18 @@ const isAuthPage =
 if (!isAuthPage) {
     if (!currentUserForProtection) {
         if (isOrgPage || isVolunteerPage) {
-            window.location.href = '/jusoor-main/volnteer/login.html';
+            window.location.href = '/jusoor-walaa-frontend-updates/volnteer/login.html';
         }
     } else if (
         isOrgPage &&
         currentUserForProtection.role !== 'organization'
     ) {
-        window.location.href = '/jusoor-main/volnteer/dashboard.html';
+        window.location.href = '/jusoor-walaa-frontend-updates/volnteer/dashboard.html';
     } else if (
         isVolunteerPage &&
         currentUserForProtection.role !== 'volunteer'
     ) {
-        window.location.href = '/jusoor-main/org/org-dashboard.html';
+        window.location.href = '/jusoor-walaa-frontend-updates/org/org-dashboard.html';
     }
 }
 
@@ -1365,7 +1365,7 @@ if (logoutBtn) {
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('currentUser');
 
-        window.location.href = '/jusoor-main/volnteer/login.html';
+        window.location.href = '/jusoor-walaa-frontend-updates/volnteer/login.html';
     });
 }
 
@@ -5553,7 +5553,7 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('currentUser');
 
-        window.location.href = '/jusoor-main/volnteer/login.html';
+        window.location.href = '/jusoor-walaa-frontend-updates/volnteer/login.html';
     });
 });
 
