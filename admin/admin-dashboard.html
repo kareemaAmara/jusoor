@@ -522,7 +522,7 @@
   </div>
 
   <script>
-    const DASHBOARD_API = "http://127.0.0.1:8000/api/users/admin/stats/";
+    const DASHBOARD_API = "https://bissanwalid.pythonanywhere.com/api/users/admin/stats/";
 
     async function loadDashboardStats() {
       try {
@@ -626,7 +626,7 @@ async function loadRecentActivities() {
     const token = localStorage.getItem("accessToken");
 
     const response = await fetch(
-      "http://127.0.0.1:8000/api/users/admin/activities/",
+      "https://bissanwalid.pythonanywhere.com/api/users/admin/activities/",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -703,7 +703,7 @@ loadRecentActivities();
         const token = localStorage.getItem("accessToken");
 
         const response = await fetch(
-          "http://127.0.0.1:8000/api/users/admin/users/",
+          "https://bissanwalid.pythonanywhere.com/api/users/admin/users/",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -771,7 +771,7 @@ loadRecentActivities();
     async function loadRecentOpportunities() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/opportunities/"
+          "https://bissanwalid.pythonanywhere.com/api/opportunities/"
         );
 
         if (!response.ok) {
