@@ -555,8 +555,8 @@
           };
 
           const [orgResponse, userResponse] = await Promise.all([
-            fetch("http://127.0.0.1:8000/api/users/organization/", { headers }),
-            fetch("http://127.0.0.1:8000/api/users/profile/", { headers }),
+            fetch("https://bissanwalid.pythonanywhere.com/api/users/organization/", { headers }),
+            fetch("https://bissanwalid.pythonanywhere.com/api/users/profile/", { headers }),
           ]);
 
           if (!orgResponse.ok || !userResponse.ok) {
@@ -603,7 +603,7 @@
 
         try {
           const response = await fetch(
-            "http://127.0.0.1:8000/api/opportunities/my/",
+            "https://bissanwalid.pythonanywhere.com/api/opportunities/my/",
             {
               headers: {
                 Authorization: `Bearer ${token}`,
@@ -698,8 +698,8 @@
           };
 
           const [opportunitiesResponse, dashboardResponse] = await Promise.all([
-            fetch("http://127.0.0.1:8000/api/opportunities/my/", { headers }),
-            fetch("http://127.0.0.1:8000/api/applications/organization-dashboard/", { headers }),
+            fetch("https://bissanwalid.pythonanywhere.com/api/opportunities/my/", { headers }),
+            fetch("https://bissanwalid.pythonanywhere.com/api/applications/organization-dashboard/", { headers }),
           ]);
 
           if (!opportunitiesResponse.ok || !dashboardResponse.ok) {
@@ -745,7 +745,7 @@
 
         try {
           const orgResponse = await fetch(
-            "http://127.0.0.1:8000/api/users/organization/",
+            "https://bissanwalid.pythonanywhere.com/api/users/organization/",
             {
               method: "PATCH",
               headers: {
@@ -763,7 +763,7 @@
           }
 
           const userResponse = await fetch(
-            "http://127.0.0.1:8000/api/users/profile/",
+            "https://bissanwalid.pythonanywhere.com/api/users/profile/",
             {
               method: "PATCH",
               headers: {

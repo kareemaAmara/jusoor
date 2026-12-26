@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const response = await fetch(
-                    `http://127.0.0.1:8000/api/opportunities/${id}/`
+                    `https://bissanwalid.pythonanywhere.com/api/opportunities/${id}/`
                 );
 
                 if (!response.ok) {
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (bannerImage && data.image) {
                     bannerImage.src = data.image.startsWith('http')
                         ? data.image
-                        : `http://127.0.0.1:8000${data.image}`;
+                        : `https://bissanwalid.pythonanywhere.com${data.image}`;
 
                     bannerImage.alt = data.title || 'Opportunity Image';
                 }
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Load Related Opportunities
                 try {
                     const relatedResponse = await fetch(
-                        'http://127.0.0.1:8000/api/opportunities/'
+                        'https://bissanwalid.pythonanywhere.com/api/opportunities/'
                     );
 
                     if (!relatedResponse.ok) {
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (data.image) {
                         image.src = data.image.startsWith('http')
                             ? data.image
-                            : `http://127.0.0.1:8000${data.image}`;
+                            : `https://bissanwalid.pythonanywhere.com${data.image}`;
 
                         imageContainer.style.display = 'block';
                     } else {
@@ -777,7 +777,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function registerUser(userData, dashboard) {
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/users/register/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/users/register/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -953,7 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                const response = await fetch('http://127.0.0.1:8000/api/users/profile/', {
+                const response = await fetch('https://bissanwalid.pythonanywhere.com/api/users/profile/', {
                     method: 'GET',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -1088,7 +1088,7 @@ if (saveProfileBtn) {
             document.querySelectorAll('#profileSkills .skill-tag span:first-child')
         ).map(item => item.textContent.trim()).join(', ');
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/users/profile/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/users/profile/', {
                 method: 'PATCH',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -1209,7 +1209,7 @@ if (profilePhotoInput && profileAvatar) {
         formData.append('profile_image', file);
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/users/profile/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/users/profile/', {
                 method: 'PATCH',
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -1328,7 +1328,7 @@ if (cvInput) {
         formData.append('cv', file);
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/users/profile/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/users/profile/', {
                 method: 'PATCH',
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -1390,10 +1390,10 @@ if (dashboardUserName) {
             };
 
             const [profileResponse, statsResponse] = await Promise.all([
-                fetch('http://127.0.0.1:8000/api/users/profile/', {
+                fetch('https://bissanwalid.pythonanywhere.com/api/users/profile/', {
                     headers: headers
                 }),
-                fetch('http://127.0.0.1:8000/api/applications/stats/', {
+                fetch('https://bissanwalid.pythonanywhere.com/api/applications/stats/', {
                     headers: headers
                 })
             ]);
@@ -1442,7 +1442,7 @@ if (recentApplications) {
         }
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/applications/my/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/applications/my/', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -1518,7 +1518,7 @@ if (upcomingActivitiesList) {
         }
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/applications/my/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/applications/my/', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -1610,7 +1610,7 @@ const recommendedOpportunities = document.getElementById('recommendedOpportuniti
 if (recommendedOpportunities) {
     async function loadRecommendedOpportunities() {
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/opportunities/');
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/opportunities/');
 
             if (!response.ok) {
                 recommendedOpportunities.innerHTML =
@@ -1711,7 +1711,7 @@ if (monthlyHoursElement && currentMonthElement &&
             const token = localStorage.getItem('accessToken');
 
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/stats/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/stats/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -1765,7 +1765,7 @@ if (achievementsGrid) {
             const token = localStorage.getItem('accessToken');
 
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/stats/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/stats/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -1853,7 +1853,7 @@ if (notificationsContainer) {
             }
 
             const response = await fetch(
-                'http://127.0.0.1:8000/api/notifications/',
+                'https://bissanwalid.pythonanywhere.com/api/notifications/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -2005,7 +2005,7 @@ if (notificationsContainer) {
 
         try {
             const response = await fetch(
-                `http://127.0.0.1:8000/api/notifications/${notificationId}/read/`,
+                `https://bissanwalid.pythonanywhere.com/api/notifications/${notificationId}/read/`,
                 {
                     method: 'PUT',
                     headers: {
@@ -2042,7 +2042,7 @@ if (notificationsContainer) {
 
             try {
                 const response = await fetch(
-                    'http://127.0.0.1:8000/api/notifications/read-all/',
+                    'https://bissanwalid.pythonanywhere.com/api/notifications/read-all/',
                     {
                         method: 'PUT',
                         headers: {
@@ -2103,7 +2103,7 @@ if (applyNowBtn) {
         }
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/applications/', {
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/applications/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -2140,7 +2140,7 @@ const opportunitiesContainer = document.getElementById('opportunitiesContainer')
 
 if (opportunitiesContainer) {
 
-    fetch('http://127.0.0.1:8000/api/opportunities/')
+    fetch('https://bissanwalid.pythonanywhere.com/api/opportunities/')
         .then(response => {
             if (!response.ok) {
                 throw new Error('Could not load opportunities.');
@@ -2406,10 +2406,10 @@ if (applicationsContainer) {
             };
 
             const [applicationsResponse, participationResponse] = await Promise.all([
-                fetch('http://127.0.0.1:8000/api/applications/my/', {
+                fetch('https://bissanwalid.pythonanywhere.com/api/applications/my/', {
                     headers: headers
                 }),
-                fetch('http://127.0.0.1:8000/api/applications/participation/my/', {
+                fetch('https://bissanwalid.pythonanywhere.com/api/applications/participation/my/', {
                     headers: headers
                 })
             ]);
@@ -2521,7 +2521,7 @@ if (applicationsContainer) {
 
                         try {
                             const response = await fetch(
-                                `http://127.0.0.1:8000/api/applications/${application.id}/withdraw/`,
+                                `https://bissanwalid.pythonanywhere.com/api/applications/${application.id}/withdraw/`,
                                 {
                                     method: 'DELETE',
                                     headers: {
@@ -2623,7 +2623,7 @@ if (totalHoursElement) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/stats/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/stats/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -2668,7 +2668,7 @@ if (activityLogBody) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/participation/my/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/participation/my/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -2758,7 +2758,7 @@ if (certificatesGrid) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/certificates/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/certificates/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -2805,7 +2805,7 @@ if (certificatesGrid) {
                 downloadButton.addEventListener('click', async () => {
                     try {
                         const downloadResponse = await fetch(
-                            `http://127.0.0.1:8000/api/applications/certificates/${certificate.id}/download/`,
+                            `https://bissanwalid.pythonanywhere.com/api/applications/certificates/${certificate.id}/download/`,
                             {
                                 headers: {
                                     'Authorization': `Bearer ${token}`
@@ -2891,7 +2891,7 @@ if (yearlyHoursElement && yearlyProgressElement && yearlyRemainingElement) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/stats/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/stats/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -2948,7 +2948,7 @@ if (monthlyChart) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/participation/my/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/participation/my/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -3066,7 +3066,7 @@ if (categoryPieChart && categoryLegend) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/participation/my/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/participation/my/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -3186,7 +3186,7 @@ if (exportHoursReportBtn) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/hours-report/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/hours-report/',
                 {
                     method: 'GET',
                     headers: {
@@ -3465,7 +3465,7 @@ if (applicationsTableBody) {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/received/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/received/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -3531,7 +3531,7 @@ if (applicationsTableBody) {
 
         try {
             const response = await fetch(
-                `http://127.0.0.1:8000/api/applications/${applicationId}/update-status/`,
+                `https://bissanwalid.pythonanywhere.com/api/applications/${applicationId}/update-status/`,
                 {
                     method: 'PATCH',
                     headers: {
@@ -3598,7 +3598,7 @@ if (publishedTable) {
     let opportunityCategories = [];
     let editingOpportunityId = null;
 
-    const opportunitiesAPI = 'http://127.0.0.1:8000/api/opportunities/';
+    const opportunitiesAPI = 'https://bissanwalid.pythonanywhere.com/api/opportunities/';
 
     function escapeOpportunityHTML(value) {
         return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -3863,7 +3863,7 @@ if (publishedTable) {
         if (currentImage && opportunity.image) {
             currentImage.src = opportunity.image.startsWith('http')
                 ? opportunity.image
-                : `http://127.0.0.1:8000${opportunity.image}`;
+                : `https://bissanwalid.pythonanywhere.com${opportunity.image}`;
 
             currentImage.style.display = 'block';
 
@@ -4103,7 +4103,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-dashboard/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-dashboard/',
                 {
                     method: 'GET',
                     headers: {
@@ -4444,7 +4444,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-volunteers/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-volunteers/',
                 {
                     method: 'GET',
                     headers: {
@@ -4580,7 +4580,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-hours-log/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-hours-log/',
                 {
                     method: 'GET',
                     headers: {
@@ -4695,7 +4695,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-attendance/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-attendance/',
                 {
                     method: 'GET',
                     headers: {
@@ -4821,7 +4821,7 @@ document.addEventListener('DOMContentLoaded', function () {
     async function loadAttendanceOptions() {
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-volunteers/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-volunteers/',
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -4892,7 +4892,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-attendance/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-attendance/',
                 {
                     method: 'POST',
                     headers: {
@@ -4964,12 +4964,12 @@ document.addEventListener('DOMContentLoaded', function () {
     async function loadOrganizationRatings() {
         try {
             const [volunteersResponse, ratingsResponse] = await Promise.all([
-                fetch('http://127.0.0.1:8000/api/applications/organization-volunteers/', {
+                fetch('https://bissanwalid.pythonanywhere.com/api/applications/organization-volunteers/', {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 }),
-                fetch('http://127.0.0.1:8000/api/applications/organization-volunteer-ratings/', {
+                fetch('https://bissanwalid.pythonanywhere.com/api/applications/organization-volunteer-ratings/', {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
@@ -5185,7 +5185,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-volunteer-ratings/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-volunteer-ratings/',
                 {
                     method: 'POST',
                     headers: {
@@ -5237,7 +5237,7 @@ document.addEventListener('DOMContentLoaded', function () {
     async function loadAttendanceOpportunities() {
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/opportunities/my/',
+                'https://bissanwalid.pythonanywhere.com/api/opportunities/my/',
                 {
                     headers: {
                         Authorization: `Bearer ${accessToken}`
@@ -5284,7 +5284,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/attendance/qr/generate/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/attendance/qr/generate/',
                 {
                     method: 'POST',
                     headers: {
@@ -5330,7 +5330,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/applications/organization-attendance/',
+                'https://bissanwalid.pythonanywhere.com/api/applications/organization-attendance/',
                 {
                     headers: {
                         Authorization: `Bearer ${accessToken}`
@@ -5400,7 +5400,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             try {
                 const response = await fetch(
-                    'http://127.0.0.1:8000/api/applications/participation/',
+                    'https://bissanwalid.pythonanywhere.com/api/applications/participation/',
                     {
                         method: 'POST',
                         headers: {
@@ -5480,7 +5480,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         await html5QrCode.stop();
 
                         const response = await fetch(
-                            'http://127.0.0.1:8000/api/applications/attendance/qr/scan/',
+                            'https://bissanwalid.pythonanywhere.com/api/applications/attendance/qr/scan/',
                             {
                                 method: 'POST',
                                 headers: {
@@ -5563,7 +5563,7 @@ const featuredOpportunities = document.getElementById('featuredOpportunities');
 if (featuredOpportunities) {
     async function loadFeaturedOpportunities() {
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/opportunities/');
+            const response = await fetch('https://bissanwalid.pythonanywhere.com/api/opportunities/');
 
             if (!response.ok) {
                 throw new Error('Failed to load opportunities');
