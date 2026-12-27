@@ -7,3 +7,5 @@ media/
 .env
 .env.*
 !.env.example
+_pycache_/
+staticfiles/
